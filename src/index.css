@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0d1117;
+  --bg-subtle: #161b22;
+  --bg-overlay: #1c2128;
+  --bg-muted: #21262d;
+  --bg-hover: #30363d;
+  --border-default: #30363d;
+  --border-muted: #21262d;
+  --fg-default: #e6edf3;
+  --fg-secondary: #c9d1d9;
+  --fg-muted: #8b949e;
+  --fg-subtle: #6e7681;
+  --accent-fg: #58a6ff;
+  --accent-link: #79c0ff;
+  --accent-subtle: rgba(31, 111, 235, 0.22);
+  --accent-border: rgba(56, 139, 253, 0.45);
+  --diff-add-bg: #12261e;
+  --diff-add-gutter: #173326;
+  --diff-add-fg: #3fb950;
+  --diff-del-bg: #2c1619;
+  --diff-del-gutter: #3d1c20;
+  --diff-del-fg: #f85149;
+  --diff-hunk-bg: #162033;
+  --diff-hunk-fg: #79c0ff;
+  --diff-empty-bg: #12161c;
+  --scrollbar-thumb: #30363d;
+  --scrollbar-thumb-hover: #484f58;
+  --badge-local-bg: rgba(31, 111, 235, 0.2);
+  --badge-local-fg: #79c0ff;
+  --badge-local-border: rgba(56, 139, 253, 0.5);
+  --badge-head-bg: rgba(35, 134, 54, 0.25);
+  --badge-head-fg: #56d364;
+  --badge-head-border: rgba(63, 185, 80, 0.6);
+  --badge-remote-bg: rgba(137, 87, 229, 0.16);
+  --badge-remote-fg: #d2a8ff;
+  --badge-remote-border: rgba(137, 87, 229, 0.42);
+  --badge-tag-bg: rgba(210, 153, 34, 0.16);
+  --badge-tag-fg: #e3b341;
+  --badge-tag-border: rgba(210, 153, 34, 0.45);
+}
+
+:root.light {
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f6f8fa;
+  --bg-overlay: #ffffff;
+  --bg-muted: #eaeef2;
+  --bg-hover: #dce3ea;
+  --border-default: #d0d7de;
+  --border-muted: #e5e9ef;
+  --fg-default: #1f2328;
+  --fg-secondary: #32383f;
+  --fg-muted: #59636e;
+  --fg-subtle: #818b98;
+  --accent-fg: #0969da;
+  --accent-link: #0969da;
+  --accent-subtle: rgba(9, 105, 218, 0.12);
+  --accent-border: rgba(9, 105, 218, 0.35);
+  --diff-add-bg: #e6ffec;
+  --diff-add-gutter: #ccffd8;
+  --diff-add-fg: #1a7f37;
+  --diff-del-bg: #ffebe9;
+  --diff-del-gutter: #ffd7d5;
+  --diff-del-fg: #cf222e;
+  --diff-hunk-bg: #ddf4ff;
+  --diff-hunk-fg: #0969da;
+  --diff-empty-bg: #f6f8fa;
+  --scrollbar-thumb: #c8d1da;
+  --scrollbar-thumb-hover: #9ea9b5;
+  --badge-local-bg: rgba(9, 105, 218, 0.1);
+  --badge-local-fg: #0969da;
+  --badge-local-border: rgba(9, 105, 218, 0.35);
+  --badge-head-bg: rgba(26, 127, 55, 0.12);
+  --badge-head-fg: #1a7f37;
+  --badge-head-border: rgba(26, 127, 55, 0.4);
+  --badge-remote-bg: rgba(130, 80, 223, 0.12);
+  --badge-remote-fg: #8250df;
+  --badge-remote-border: rgba(130, 80, 223, 0.35);
+  --badge-tag-bg: rgba(154, 103, 0, 0.12);
+  --badge-tag-fg: #9a6700;
+  --badge-tag-border: rgba(154, 103, 0, 0.35);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--fg-default);
+    font-size: 13px;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Dark theme highlight.js tokens */
+.hljs-comment,
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-type {
+  color: #ff7b72;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: #a5d6ff;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #79c0ff;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #d2a8ff;
+}
+
+.hljs-title.class_,
+.hljs-built_in {
+  color: #ffa657;
+}
+
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #7ee787;
+}
+
+.hljs-meta,
+.hljs-doctag {
+  color: #8b949e;
+}
+
+.hljs-deletion {
+  color: #ffa198;
+}
+
+/* Light theme highlight.js tokens (GitHub Light) */
+.light .hljs-comment,
+.light .hljs-quote {
+  color: #6e7781;
+  font-style: italic;
+}
+
+.light .hljs-keyword,
+.light .hljs-selector-tag,
+.light .hljs-type {
+  color: #cf222e;
+}
+
+.light .hljs-string,
+.light .hljs-attr,
+.light .hljs-symbol,
+.light .hljs-bullet,
+.light .hljs-addition {
+  color: #0a3069;
+}
+
+.light .hljs-number,
+.light .hljs-literal,
+.light .hljs-variable,
+.light .hljs-template-variable,
+.light .hljs-tag .hljs-attr {
+  color: #0550ae;
+}
+
+.light .hljs-title,
+.light .hljs-title.function_,
+.light .hljs-section {
+  color: #8250df;
+}
+
+.light .hljs-title.class_,
+.light .hljs-built_in {
+  color: #953800;
+}
+
+.light .hljs-name,
+.light .hljs-selector-id,
+.light .hljs-selector-class {
+  color: #116329;
+}
+
+.light .hljs-meta,
+.light .hljs-doctag {
+  color: #6e7781;
+}
+
+.light .hljs-deletion {
+  color: #82071e;
+}
